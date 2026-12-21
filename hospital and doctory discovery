@@ -1,0 +1,15 @@
+renderDiscovery() { const search = document.getElementById('filter-search').value.toLowerCase(); const city = document.getElementById('filter-city').value; const spec = document.getElementById('filter-specialty').value; const maxDist = parseFloat(document.getElementById('filter-distance').value); const emergOnly = document.getElementById('filter-emergency').checked; const filtered = HOSPITALS.filter(h => { if (city !== 'ALL' && h.city !== city) return false; if (spec !== 'ALL' && h.specialty !== spec) return false; if (h.distance > maxDist) return false; if (emergOnly && !h.emergency) return false; if (search && !(`${h.name} ${h.doctor} ${h.specialty} ${h.city}`.toLowerCase().includes(search))) return false; return true; }); // Render SVG Pins const pinLayer = document.getElementById('map-pins-layer'); pinLayer.innerHTML = filtered.map(h => { const pinColor = h.emergency ? '#e11d48' : '#0d9488'; return ` ${h.city} `; }).join(''); // Render List const listEl = document.getElementById('discovery-list'); if (!filtered.length) { listEl.innerHTML = `
+No hospitals match your current filters. Try expanding the distance or clearing the search.
+`; return; } listEl.innerHTML = filtered.map(h => { const estCost = Math.round(1800 * h.priceIndex); return `
+${h.name} ${h.emergency ? '24×7 Emergency' : ''}
+${h.city} • ${h.specialty} • ${h.doctor} • ${h.distance} km away
+${h.facilities.map(f => `${f}`).join('')}
+★ ${h.rating.toFixed(1)}
+Est. OPD ~₹${estCost}
+Map Compare
+`; }).join(''); } function selectMapPin(id) { const h = HOSPITALS.find(x => x.id === id); if (!h) return; document.getElementById('map-selected-card').innerHTML = `
+${h.name}
+${h.city} • ${h.specialty} • ${h.distance} km • ★ ${h.rating}
+Next Slot: ${h.avail}
+Compare →
+`; } function toggleCompareHospital(id) { if (!appState.selectedCompareIds.includes(id)) { if (appState.selectedCompareIds.length >= 3) appState.selectedCompareIds.shift(); appState.selectedCompareIds.push(id); } switchTab('compare'); renderComparison(); showToast('Added hospital to Comparison tool', 'info'); } /*
