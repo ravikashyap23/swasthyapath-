@@ -1,0 +1,74 @@
+section id="tab-discovery" class="tab-panel hidden fade-in space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900" data-i18n="disc_title">Smart Hospital & Doctor Discovery</h2>
+          <p class="text-xs sm:text-sm text-slate-500" data-i18n="disc_sub">Location-aware directory & stylized interactive map for Tier 2/3 India.</p>
+        </div>
+        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold cursor-pointer select-none self-start">
+          <input id="filter-emergency" type="checkbox" onchange="renderDiscovery()" class="rounded text-rose-600 focus:ring-rose-500" />
+          24×7 Emergency Only
+        </label>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <input id="filter-search" type="text" oninput="renderDiscovery()" placeholder="Search hospital, doctor, lab..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <select id="filter-city" onchange="renderDiscovery()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <option value="ALL">All Cities</option>
+          <option value="Guwahati">Guwahati</option>
+          <option value="Agartala">Agartala</option>
+          <option value="Jaipur">Jaipur</option>
+          <option value="Indore">Indore</option>
+          <option value="Nagpur">Nagpur</option>
+        </select>
+        <select id="filter-specialty" onchange="renderDiscovery()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <option value="ALL">All Specialties</option>
+          <option value="Orthopedics">Orthopedics</option>
+          <option value="Cardiology">Cardiology</option>
+          <option value="General Medicine">General Medicine</option>
+          <option value="Ophthalmology">Ophthalmology</option>
+          <option value="Gastroenterology">Gastroenterology</option>
+          <option value="Diagnostics">Diagnostics / Lab</option>
+        </select>
+        <div class="flex flex-col justify-center">
+          <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-0.5">
+            <span>Max Distance</span>
+            <span id="filter-dist-label">15 km</span>
+          </div>
+          <input id="filter-distance" type="range" min="2" max="20" value="15" oninput="document.getElementById('filter-dist-label').textContent = this.value + ' km'; renderDiscovery()" class="w-full" />
+        </div>
+      </div>
+
+      <!-- Split Map + Directory -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <!-- Stylized Interactive SVG Map -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+            <span class="font-bold text-slate-800 text-xs uppercase tracking-wider">Interactive Map View</span>
+            <span class="text-[11px] text-slate-500">Click any pin for details</span>
+          </div>
+          <div class="relative bg-teal-50/40 p-2 flex-1 min-h-[300px] flex items-center justify-center">
+            <svg id="facility-map" viewBox="0 0 400 320" class="w-full h-full rounded-xl bg-[#eef7f6] border border-teal-100">
+              <!-- Decorative Map Grid / Roads / River -->
+              <path d="M0 160 Q 120 120, 200 180 T 400 140" fill="none" stroke="#bfdbfe" stroke-width="18" stroke-linecap="round" opacity="0.7" />
+              <path d="M40 0 L 90 320" fill="none" stroke="#ffffff" stroke-width="5" />
+              <path d="M220 0 L 180 320" fill="none" stroke="#ffffff" stroke-width="6" />
+              <path d="M0 80 L 400 110" fill="none" stroke="#ffffff" stroke-width="5" />
+              <path d="M0 245 L 400 225" fill="none" stroke="#ffffff" stroke-width="5" />
+              <!-- User "You Are Here" Pin -->
+              <circle cx="200" cy="160" r="14" fill="#0ea5e9" opacity="0.2" />
+              <circle cx="200" cy="160" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
+              <text x="200" y="182" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">You</text>
+              <!-- Dynamic Hospital Pins Group -->
+              <g id="map-pins-layer"></g>
+            </svg>
+          </div>
+          <div id="map-selected-card" class="p-3.5 border-t border-slate-200 bg-slate-50 text-xs text-slate-600">
+            Select a pin on the map to view facility highlights and quick comparison options.
+          </div>
+        </div>
+
+        <!-- Facility List -->
+        <div id="discovery-list" class="lg:col-span-3 space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
