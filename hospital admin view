@@ -1,0 +1,61 @@
+ <div id="admin-view" class="hidden fade-in space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider mb-1">Hospital Administrator Portal</span>
+        <h2 class="text-xl font-bold text-slate-900">Pricing Transparency & Data Quality Dashboard</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Updates made here immediately reflect in the Patient Cost Estimator and Comparison tools.</p>
+      </div>
+      <button onclick="setRole('patient')" class="self-start px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition">← Back to Patient View</button>
+    </div>
+
+    <!-- Admin Metrics -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Published Package Entries</div>
+        <div class="text-2xl font-bold text-slate-900 mt-1" id="admin-entry-count">6</div>
+        <div class="text-xs text-emerald-600 font-medium mt-1">100% tagged with provenance</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Average Confidence Score</div>
+        <div class="text-2xl font-bold text-slate-900 mt-1" id="admin-avg-conf">84%</div>
+        <div class="text-xs text-sky-600 font-medium mt-1">Verified Synthetic Baseline</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Pending Anomalies</div>
+        <div class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        <div class="text-xs text-slate-500 mt-1">No out-of-band spikes detected</div>
+      </div>
+    </div>
+
+    <!-- Add / Update Procedure Price Form -->
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+      <h3 class="font-bold text-slate-900 text-sm mb-3">Update Indicative Package Base Rate</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <select id="admin-proc-select" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+        <input id="admin-new-min" type="number" placeholder="New Min Cost (₹)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <input id="admin-new-max" type="number" placeholder="New Max Cost (₹)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <button onclick="adminUpdatePrice()" class="px-4 py-2 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition">Publish Live Update</button>
+      </div>
+    </div>
+
+    <!-- Live Pricing Table -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 font-bold text-slate-900 text-sm">Active Indicative Rate Cards</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+            <tr>
+              <th class="px-5 py-3">Procedure / Package</th>
+              <th class="px-5 py-3">Specialty</th>
+              <th class="px-5 py-3">Base Min (₹)</th>
+              <th class="px-5 py-3">Base Max (₹)</th>
+              <th class="px-5 py-3">Confidence</th>
+              <th class="px-5 py-3">Data Source Label</th>
+            </tr>
+          </thead>
+          <tbody id="admin-rates-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
