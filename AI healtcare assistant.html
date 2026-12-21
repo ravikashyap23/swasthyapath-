@@ -1,0 +1,35 @@
+ <section id="tab-assistant" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[calc(100vh-8.5rem)] min-h-[540px]">
+        <!-- Header -->
+        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">AI</div>
+            <div>
+              <h2 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="assistant_title">SwasthyaPath AI Healthcare Assistant</h2>
+              <p class="text-[11px] text-slate-500" data-i18n="assistant_sub">Specialty routing & cost guidance • No definitive medical diagnosis</p>
+            </div>
+          </div>
+          <button onclick="clearChat()" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 font-medium">Clear Chat</button>
+        </div>
+
+        <!-- Messages Stream -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-slate-50/50">
+          <!-- Initial Welcome Message injected by JS -->
+        </div>
+
+        <!-- Suggested Chips + Input Bar -->
+        <div class="p-3.5 sm:p-4 border-t border-slate-200 bg-white rounded-b-2xl">
+          <div class="flex flex-wrap gap-1.5 mb-2.5">
+            <button onclick="sendChatPreset('I have knee pain and swelling for 2 weeks')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 transition">Knee pain</button>
+            <button onclick="sendChatPreset('Mujhe 4 din se tez bukhar aur khansi hai')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 transition">बुखार और खांसी</button>
+            <button onclick="sendChatPreset('Mild chest pain and shortness of breath')" class="text-[11px] px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">Chest pain (Red Flag)</button>
+            <button onclick="sendChatPreset('Blurry vision and headache near eyes')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 transition">Blurry vision</button>
+            <button onclick="sendChatPreset('Stomach acidity and upper abdomen pain')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 transition">Stomach pain</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="chat-input" type="text" placeholder="Type symptoms in English or Hindi (e.g., 'ghutne mein dard')..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" onkeydown="if(event.key==='Enter') handleChatSend()" />
+            <button onclick="handleChatSend()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition shadow-sm shrink-0">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
