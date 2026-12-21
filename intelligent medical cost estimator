@@ -1,0 +1,87 @@
+<section id="tab-estimator" class="tab-panel hidden fade-in space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900" data-i18n="est_title">Intelligent Medical Cost Estimator</h2>
+          <p class="text-xs sm:text-sm text-slate-500" data-i18n="est_sub">Itemized indicative cost bands tailored for Tier 2 & Tier 3 Indian cities.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+          ⚠ Indicative Estimate Only
+        </span>
+      </div>
+
+      <!-- Controls Panel -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">City / Tier</label>
+          <select id="est-city" onchange="calculateEstimate()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="Guwahati">Guwahati (Tier 2)</option>
+            <option value="Agartala">Agartala (Tier 3)</option>
+            <option value="Jaipur">Jaipur (Tier 2)</option>
+            <option value="Indore">Indore (Tier 2)</option>
+            <option value="Nagpur">Nagpur (Tier 2)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Hospital Category</label>
+          <select id="est-category" onchange="calculateEstimate()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="govt">Government / Public</option>
+            <option value="trust">Charitable / Trust</option>
+            <option value="private" selected>Private Tier-2 Hospital</option>
+            <option value="corporate">Corporate Multi-Specialty</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Treatment / Procedure</label>
+          <select id="est-procedure" onchange="calculateEstimate()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Room Category</label>
+          <select id="est-room" onchange="calculateEstimate()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="general">General Ward / OPD</option>
+            <option value="semi">Semi-Private Room</option>
+            <option value="private">Private Single Room</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Results Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Summary Range Card -->
+        <div class="bg-gradient-to-br from-brand-700 to-teal-900 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-brand-200 font-semibold mb-1">Estimated Total Out-of-Pocket</div>
+            <div id="est-total-range" class="text-3xl font-extrabold tracking-tight mb-2">₹0 – ₹0</div>
+            <div id="est-meta-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-medium mb-4">Confidence: 84% • Synthetic</div>
+            <p id="est-notes" class="text-xs text-brand-100 leading-relaxed mb-4"></p>
+          </div>
+          <div class="space-y-2">
+            <button onclick="addEstimateToPlanner()" class="w-full py-2.5 rounded-xl bg-white text-brand-800 font-bold text-sm hover:bg-brand-50 transition shadow-sm">+ Add to Care Planner</button>
+            <button onclick="switchTab('compare')" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition">Compare Hospitals for This →</button>
+          </div>
+        </div>
+
+        <!-- Itemized Breakdown Table -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+            <h3 class="font-bold text-slate-900 text-sm">Itemized Cost Breakdown</h3>
+            <span id="est-source-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">Source: Synthetic Rate Card</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="px-5 py-3">Expense Component</th>
+                  <th class="px-5 py-3">Indicative Range (INR)</th>
+                  <th class="px-5 py-3">Confidence</th>
+                  <th class="px-5 py-3">Provenance</th>
+                </tr>
+              </thead>
+              <tbody id="est-breakdown-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="px-5 py-3 bg-amber-50 border-t border-amber-200/70 text-[11px] text-amber-900">
+            <strong>Disclaimer:</strong> Indicative Estimate Only. Actual hospital billing depends on clinical complexity, doctor fees, consumables, insurance/PM-JAY eligibility, and duration of stay.
+          </div>
+        </div>
+      </div>
+    </section>
