@@ -1,0 +1,76 @@
+ <section id="tab-planner" class="tab-panel hidden fade-in space-y-5">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900" data-i18n="plan_title">Personalized Healthcare Planner</h2>
+        <p class="text-xs sm:text-sm text-slate-500" data-i18n="plan_sub">Track planned consultations, lab tests, reminders, and manage your consent-based profile.</p>
+      </div>
+
+      <!-- Budget Progress Card -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Care Plan Budget Utilization</div>
+            <div class="text-xl font-extrabold text-slate-900"><span id="plan-spent-val">₹0</span> <span class="text-sm font-medium text-slate-500">of ₹<span id="plan-budget-val">12,000</span></span></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs text-slate-600 font-medium">Set Budget (₹):</label>
+            <input id="plan-budget-input" type="number" value="12000" min="1000" step="500" onchange="updateBudgetLimit()" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="plan-progress-bar" class="h-full bg-brand-600 transition-all duration-300 rounded-full" style="width: 35%"></div>
+        </div>
+        <div id="plan-budget-status" class="text-xs text-emerald-700 font-medium mt-2">Within budget.</div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Checklist / Expenses -->
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900 text-sm">Planned Items & Appointments</h3>
+            <span class="text-xs text-slate-500" id="plan-item-count">0 items</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="plan-new-title" type="text" placeholder="Add consultation, test, or medicine..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <input id="plan-new-cost" type="number" placeholder="Est. ₹" class="w-full sm:w-28 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <input id="plan-new-date" type="date" class="w-full sm:w-36 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <button onclick="addPlannerItem()" class="px-4 py-2 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition shrink-0">Add</button>
+          </div>
+          <div id="planner-items-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Consent-Based Health Profile -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Basic Health Profile (Consent-Based)</h3>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-brand-50 border border-brand-200 text-xs">
+            <span class="font-semibold text-brand-900">Allow local profile personalization</span>
+            <input id="profile-consent" type="checkbox" checked onchange="toggleConsent()" class="w-4 h-4 rounded text-brand-600" />
+          </div>
+          <div id="profile-fields" class="space-y-2.5">
+            <div>
+              <label class="text-[11px] font-semibold text-slate-600">Age Group</label>
+              <select id="prof-age" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option>18 – 30 years</option>
+                <option selected>31 – 45 years</option>
+                <option>46 – 60 years</option>
+                <option>60+ years</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-600">Preferred City</label>
+              <select id="prof-city" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option selected>Guwahati</option>
+                <option>Agartala</option>
+                <option>Jaipur</option>
+                <option>Indore</option>
+                <option>Nagpur</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-600">Known Allergies / Notes (Synthetic)</label>
+              <input id="prof-notes" type="text" value="None reported" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <button onclick="saveProfile()" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">Save Preferences Locally</button>
+          </div>
+        </div>
+      </div>
+    </section>
