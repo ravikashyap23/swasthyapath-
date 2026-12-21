@@ -1,0 +1,67 @@
+<!-- ========================= PATIENT VIEW SECTIONS ========================= -->
+  <div id="patient-view">
+
+    <!-- 1. DASHBOARD / HOME OVERVIEW -->
+    <section id="tab-dashboard" class="tab-panel fade-in space-y-5">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-brand-800 via-brand-700 to-emerald-600 text-white p-6 sm:p-7 shadow-md relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+        <div class="relative max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-brand-50 text-xs font-medium mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+            <span data-i18n="hero_pill">AI-Powered Navigation • Guwahati, Agartala, Jaipur, Indore, Nagpur</span>
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2" data-i18n="hero_title">Find the right hospital and know your estimated cost before you visit.</h1>
+          <p class="text-brand-100 text-sm sm:text-base mb-5 leading-relaxed" data-i18n="hero_desc">Navigate symptoms to the right specialty, compare transparent itemized cost ranges, and manage your family’s healthcare budget with confidence.</p>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="switchTab('assistant')" class="px-4 py-2.5 rounded-xl bg-white text-brand-800 font-semibold text-sm hover:bg-brand-50 transition shadow-sm flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+              <span data-i18n="cta_symptom">Start Symptom Check</span>
+            </button>
+            <button onclick="switchTab('estimator')" class="px-4 py-2.5 rounded-xl bg-brand-900/40 text-white border border-white/25 font-semibold text-sm hover:bg-brand-900/60 transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01"/></svg>
+              <span data-i18n="cta_estimate">Estimate Treatment Cost</span>
+            </button>
+            <button onclick="jumpToEmergency()" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700 transition shadow-sm flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              <span data-i18n="cta_emergency">24×7 Emergency Nearby</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+            <span data-i18n="kpi_hospitals">Indexed Facilities</span>
+            <span class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">🏥</span>
+          </div>
+          <div class="text-2xl font-bold text-slate-900" id="dash-hospital-count">12</div>
+          <div class="text-xs text-emerald-600 font-medium mt-1">5 Tier 2/3 Cities Covered</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+            <span data-i18n="kpi_budget">Saved Care Plan Budget</span>
+            <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">💰</span>
+          </div>
+          <div class="text-2xl font-bold text-slate-900" id="dash-budget-total">₹12,000</div>
+          <div class="text-xs text-slate-500 mt-1" id="dash-budget-spent">₹4,150 planned / tracked</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+            <span data-i18n="kpi_reminders">Active Reminders</span>
+            <span class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">📅</span>
+          </div>
+          <div class="text-2xl font-bold text-slate-900" id="dash-reminder-count">2</div>
+          <div class="text-xs text-sky-600 font-medium mt-1 cursor-pointer hover:underline" onclick="switchTab('planner')">Manage schedule →</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+            <span data-i18n="kpi_confidence">Avg. Pricing Confidence</span>
+            <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">📊</span>
+          </div>
+          <div class="text-2xl font-bold text-slate-900">84%</div>
+          <div class="text-xs text-amber-700 font-medium mt-1">Synthetic Reference Bands</div>
+        </div>
+      </div>
