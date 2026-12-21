@@ -1,0 +1,11 @@
+handleReportUpload(e) { const file = e.target.files[0]; if (!file) return; const status = document.getElementById('ocr-status'); status.classList.remove('hidden'); status.textContent = `Simulating OCR extraction for "${file.name}"...`; setTimeout(() => { status.textContent = `OCR simulation complete for "${file.name}". Displaying synthetic demo summary.`; loadSampleReport('cbc'); }, 650); } function loadSampleReport(type) { document.getElementById('summary-placeholder').classList.add('hidden'); const res = document.getElementById('summary-result'); res.classList.remove('hidden'); const data = type === 'cbc' ? { title: "Synthetic Complete Blood Count (CBC)", summary: "Your synthetic sample report shows slightly elevated inflammatory markers (WBC & ESR) alongside mildly low Hemoglobin. These values often prompt a General Physician to review hydration, nutrition, or recent infections.", followUpCost: 650, markers: [ { name: "Hemoglobin", value: "11.2 g/dL", ref: "12.0 – 15.5", flag: "Low" }, { name: "WBC Count", value: "11,800 /µL", ref: "4,000 – 11,000", flag: "High" }, { name: "Platelets", value: "2.4 lakh/µL", ref: "1.5 – 4.5", flag: "Normal" } ] } : { title: "Synthetic Lipid Profile Panel", summary: "The sample Lipid Panel indicates mildly elevated LDL Cholesterol and Triglycerides. A doctor may discuss dietary adjustments, regular exercise, and a repeat test in 3 months.", followUpCost: 850, markers: [ { name: "Total Cholesterol", value: "218 mg/dL", ref: "< 200", flag: "High" }, { name: "LDL (Bad Cholesterol)", value: "142 mg/dL", ref: "< 100", flag: "High" }, { name: "HDL (Good Cholesterol)", value: "48 mg/dL", ref: "> 40", flag: "Normal" } ] }; res.innerHTML = `
+OCR Extracted (Synthetic)
+${data.title}
++ Track Follow-up (₹${data.followUpCost})
+${data.summary}
+
+${data.markers.map(m => `
+${m.name} ${m.value} (Ref: ${m.ref}) ${m.flag}
+`).join('')}
+Non-Diagnostic Notice: Always discuss lab results with a qualified doctor before starting or changing any medication.
+`; } function addFollowupFromReport(title, cost) { appState.plannerItems.unshift({ id: Date.now(), title: `Follow-up: ${title}`, cost, date: "2027-01-05", done: false }); renderPlanner(); showToast(`Added follow-up estimate (₹${cost}) to Care Planner`, 'success'); } /*
